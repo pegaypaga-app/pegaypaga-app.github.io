@@ -1,0 +1,44 @@
+# Despertador externo de PegaYPaga (RC-11, contracts/tasas-d1.md §7.3 K12-K13).
+# Pide /healthz al servidor de Render cada 10 min para que no se duerma. No lleva secretos.
+# La fuente vive en el repo privado (infra/despertador/despertador.yml); se copia sin cambios a
+# .github/workflows/despertador.yml del repo publico pegaypaga-app/pegaypaga-app.github.io
+# (ver docs/publicacion/produccion.md, "Despertador externo").
+name: despertador
+
+on:
+  schedule:
+    - cron: "4,14,24,34,44,54 * * * *"
+    - cron: "30 6 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: despertador
+  cancel-in-progress: false
+
+jobs:
+  despertar:
+    if: github.event.schedule != '30 6 * * 1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Pedir /healthz
+        run: |
+          code=$(curl --proto '=https' --retry 2 --retry-delay 20 --max-time 100 -sS -o /dev/null -w '%{http_code}' "https://pegaypaga-recolector.onrender.com/healthz" || true)
+          echo "healthz: ${code}"
+          if [ "${code}" != "200" ]; then
+            exit 1
+          fi
+
+  mantener-activo:
+    if: github.event.schedule == '30 6 * * 1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Rehabilitar este workflow
+        run: gh api --method PUT repos/$GITHUB_REPOSITORY/actions/workflows/despertador.yml/enable
