@@ -16,13 +16,13 @@ th,td{border:1px solid #888;padding:.4rem .6rem;text-align:left;vertical-align:t
 <body>
 <main>
 <h1>Política de privacidad de PegaYPaga</h1>
-<p><strong>Última actualización:</strong> 30 de noviembre de 2026</p>
+<p><strong>Última actualización:</strong> 2 de diciembre de 2026</p>
 <p><strong>Dirección de esta política:</strong> <a href="https://pegaypaga-app.github.io/privacidad/">https://pegaypaga-app.github.io/privacidad/</a></p>
 <h2>En resumen</h2>
 <ul>
 <li>PegaYPaga lee los datos de pago <strong>en tu teléfono</strong>. Teléfonos, cédulas o RIF, bancos, cuentas, montos y nombres <strong>nunca salen de tu teléfono</strong>: no los enviamos a ningún servidor, ni nuestro ni de terceros.</li>
 <li>Lo que guardas (perfiles de Cobrar y beneficiarios) queda <strong>cifrado solo en tu teléfono</strong>.</li>
-<li>Nuestro servidor, que funciona en Cloudflare (proveedor de infraestructura), solo te envía <strong>tasas de cambio y formatos de texto por banco</strong>. No recibe datos de pago y no guardamos registros de las peticiones (IP, horas de cada conexión); solo el registro de instalaciones de la sección 4.1, si lo dejas encendido.</li>
+<li>Nuestro servidor, que funciona en Cloudflare (proveedor de infraestructura), solo te envía <strong>tasas de cambio y formatos de texto por banco</strong>. No recibe datos de pago y no guardamos registros de las peticiones (IP, horas de cada conexión); solo el registro de instalaciones de la sección 4.1, si lo dejas encendido, que incluye el país y la región aproximados desde donde se usa la app.</li>
 <li>Si dejas encendido <strong>"Enviar estadísticas de uso"</strong> (viene encendido), la app también envía un <strong>identificador de la instalación</strong> (un número al azar: es un seudónimo, no un dato anónimo) y datos técnicos del teléfono para contar cuántas personas usan la app. Lo apagas en Ajustes y nunca incluye datos de pago (sección 4.1).</li>
 <li>Esta versión no tiene rastreo ni anuncios, y no hay cuentas de usuario ni venta de datos. La app podrá mostrar anuncios en el futuro; si llegan, nunca usarán tus datos de pago (sección 5.1).</li>
 <li>Puedes borrar todo desde la app ("Borrar todo") y pedir por correo el borrado de tu registro de instalación.</li>
@@ -56,7 +56,7 @@ th,td{border:1px solid #888;padding:.4rem .6rem;text-align:left;vertical-align:t
 </ul>
 <p>Estas descargas también ocurren en segundo plano cada cierto tiempo, para mantener las tasas al día y avisarte si se cumple una alerta que configuraste.</p>
 <p>Las peticiones <strong>nunca llevan datos de pago, nombres, teléfonos, cédulas, cuentas ni montos</strong>. Solo piden las tasas, el historial de una moneda en un periodo (por ejemplo, el dólar en los últimos 30 días) o los formatos. Si tienes encendido "Enviar estadísticas de uso", llevan además los datos del registro de instalaciones de la sección 4.1; si lo apagas, no llevan ninguno.</p>
-<p>Como en cualquier conexión a internet, Cloudflare, que aloja nuestro servidor, ve la dirección IP desde la que te conectas y un identificador genérico del programa que hace la petición (el modelo solo viaja en el registro de la sección 4.1). Usamos esa información solo para responder la petición y, cuando se registra una instalación nueva, para limitar los intentos de alta repetidos (contra abusos) en ese momento: <strong>no la guardamos en registros, no la guardamos en el registro de instalaciones ni la usamos para saber dónde estás o quién eres</strong>.</p>
+<p>Como en cualquier conexión a internet, Cloudflare, que aloja nuestro servidor, ve la dirección IP desde la que te conectas y un identificador genérico del programa que hace la petición (el modelo solo viaja en el registro de la sección 4.1). Usamos esa información solo para responder la petición y, cuando se registra una instalación nueva, para limitar los intentos de alta repetidos (contra abusos) en ese momento: <strong>no la guardamos en registros ni en el registro de instalaciones, y no la usamos para saber quién eres</strong>. Con «Enviar estadísticas de uso» encendido, Cloudflare deduce de esa conexión el <strong>país y la región aproximados</strong> (por ejemplo, «Venezuela, Distrito Capital») y solo eso se guarda en el registro de la sección 4.1. Nunca la ciudad, la dirección ni coordenadas.</p>
 <p>Toda la comunicación va cifrada (HTTPS). La app no se conecta a servidores sin cifrar.</p>
 <p>Las tasas las obtiene nuestro recolector (otro servidor, que no recibe conexiones de tu teléfono) de fuentes públicas (el BCV, Binance P2P y un servicio público de tipos de cambio). Tu teléfono nunca se conecta a esas fuentes, así que ellas no reciben nada tuyo.</p>
 <p>La app se conecta a <strong>Cloudflare</strong>, que es quien le entrega las tasas, el historial y los formatos de banco. Cloudflare solo da la infraestructura: ve la conexión descrita arriba (tu IP y el identificador genérico del programa) y no recibe datos de pago ni nombres. Guarda, en una base de datos propia de PegaYPaga en su infraestructura, el registro de instalaciones de la sección 4.1. No activamos registros de peticiones en Cloudflare; su tratamiento como proveedor se rige por su política: https://www.cloudflare.com/privacypolicy/. <strong>Ningún servidor recibe tus datos de pago</strong>: esos datos no salen de tu teléfono.</p>
@@ -67,10 +67,11 @@ th,td{border:1px solid #888;padding:.4rem .6rem;text-align:left;vertical-align:t
 <li>un <strong>identificador de la instalación</strong>: un número al azar que la app crea la primera vez; no sale de tu nombre ni de tus datos;</li>
 <li>una <strong>referencia del dispositivo</strong>, calculada en el teléfono a partir de un dato de Android con una transformación no reversible, y transformada otra vez en nuestro servidor con una clave que solo él tiene. No permite saber cuál es tu teléfono, pero <strong>sí reconocer que es el mismo</strong> si reinstalas la app;</li>
 <li>la marca y el modelo del teléfono, la versión de Android, la versión de la app y el idioma;</li>
+<li>el <strong>país, la región (estado o provincia) y la zona horaria aproximados</strong> desde donde se instaló la app y desde donde se usó por última vez, que nuestro proveedor (Cloudflare) deduce de la conexión. Es una estimación: con una VPN se ve el país del servidor de la VPN. No pedimos permiso de ubicación ni usamos el GPS, y la dirección IP no se guarda;</li>
 <li>las fechas de la primera vez que vimos esa instalación, de su última descarga y de su último uso real, el estado calculado (activa, poco uso, en riesgo o abandonada) con la fecha de cada cambio de estado, y el origen de la descarga (app abierta o tarea de fondo; por ahora solo se registran las descargas con la app abierta). Se actualiza como máximo una vez cada 6 horas.</li>
 </ul>
-<p><strong>Para qué.</strong> Contar cuántas personas usan PegaYPaga, ver qué versiones siguen en uso, limitar altas repetidas contra abusos y <strong>preparar planes futuros</strong> de la app. No se usa para anuncios, no se vende ni se comparte.</p>
-<p><strong>Qué nunca incluye.</strong> Datos de pago, teléfonos, cédulas o RIF, cuentas, bancos, montos, conceptos, mensajes, nombres, contactos, ubicación ni tu dirección IP (la IP no se guarda).</p>
+<p><strong>Para qué.</strong> Contar cuántas personas usan PegaYPaga y saber en qué países y regiones se usa, ver qué versiones siguen en uso, limitar altas repetidas contra abusos y <strong>preparar planes futuros</strong> de la app. No se usa para anuncios, no se vende ni se comparte.</p>
+<p><strong>Qué nunca incluye.</strong> Datos de pago, teléfonos, cédulas o RIF, cuentas, bancos, montos, conceptos, mensajes, nombres, contactos, tu ubicación precisa (GPS, ciudad, dirección o coordenadas) ni tu dirección IP (la IP no se guarda).</p>
 <p><strong>Es un seudónimo, no un dato anónimo.</strong> El identificador y la referencia del dispositivo no dicen quién eres, pero señalan a una instalación y a un teléfono con el paso del tiempo; por eso los tratamos como datos seudónimos y te damos control sobre ellos:</p>
 <ul>
 <li><strong>El enlace sobrevive a la reinstalación y a "Borrar todo".</strong> Si reinstalas la app o usas "Borrar todo" en el mismo teléfono con la opción encendida, la referencia del dispositivo (que no cambia) permite saber que la instalación nueva reemplaza a la anterior.</li>
@@ -89,7 +90,7 @@ th,td{border:1px solid #888;padding:.4rem .6rem;text-align:left;vertical-align:t
 <li>No mostramos anuncios ni usamos el identificador de publicidad (ver la sección 5.1).</li>
 <li>No usamos rastreo, informes automáticos de fallos ni servicios de analítica de terceros. La única medición es el registro de instalaciones propio de la sección 4.1, que puedes apagar.</li>
 <li>No pedimos crear una cuenta ni iniciar sesión.</li>
-<li>No pedimos tu ubicación, contactos, SMS, cámara, micrófono ni acceso a tus archivos.</li>
+<li>No pedimos permiso de ubicación (ni GPS), contactos, SMS, cámara, micrófono ni acceso a tus archivos. Solo guardamos el país y la región aproximados de la conexión, si las estadísticas están encendidas (sección 4.1).</li>
 <li>No usamos el servicio de accesibilidad de Android ni un teclado propio, y no leemos lo que escribes en otras apps.</li>
 </ul>
 <h3>5.1 Anuncios</h3>
